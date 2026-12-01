@@ -1,5 +1,6 @@
-""" 
+import sys
 
+"""
 olumsuzlar = ['değilim', 'hayır', 'degilim','yok', 'no']
 
 print("mustafa aksoy beyler teşrif etmişler")
@@ -69,7 +70,6 @@ while (cent > 1):
 
 print(f"1 liklerden {sayac1} tane")
 
-"""
 # ************************************************************* #
 
 cumle=input("Hangi cümleyi giriceksiniz? ")
@@ -101,3 +101,52 @@ elif indeks < 1:
     print("Grade 1 or Lower")
 else:
     print(f"Grade {indeks}")
+
+    
+notlar = [45,80,62,95,30,74]
+
+sayi = 0
+
+for x in notlar:
+    if x >= 50:
+        print(f"{x}")
+        sayi += 1
+
+print(f"{sayi} kişi geçti")
+
+
+ogrenciler = {
+    "arda": {"vize1": "56", "vize2": "80", "final": "100"},
+    "tarik": {"vize1": "80", "vize2": "12", "final": "100"},
+    "alper": {"vize1": "70", "vize2": "60", "final": "67"},
+    "ahmet": {"vize1": "44", "vize2": "9", "final": "31"},
+    "yakup": {"vize1": "12", "vize2": "90", "final": "69"}}
+
+
+kullanici = input("Hangi Öğrencinin ortalamasını öğrenmek istersiniz? ").strip().lower()
+
+
+if kullanici in ogrenciler:    
+    toplam = int(ogrenciler[kullanici]["vize1"]) * 0.3 + int(ogrenciler[kullanici]["vize2"]) * 0.3 + int(ogrenciler[kullanici]["final"]) * 0.4 
+    print(f"{toplam}")
+else:
+    print("kim?")
+
+with open("metindna.txt") as dosya:
+    yazilar = dosya.read()
+    uzunluk = len(yazilar)
+    print(f"{yazilar}, {uzunluk}")
+
+with open("notlar.csv") as dosya:
+    sozluk = DictReader(dosya)
+    for satir in sozluk:
+        print(f"{satir['isim']}, vize 1: {satir['vize1']}, vize 2: {satir['vize2']}, final: {satir['final']}")
+
+"""
+
+if len(sys.argv) != 2:
+    sys.exit(1)
+else: 
+    with open(sys.argv[1]) as dosya:
+        sozluk = dosya.read()
+        print(f"{sozluk}")
